@@ -1,0 +1,13 @@
+ephem==4.2.1
+h5py==3.16.0
+matplotlib==3.10.9
+numpy==2.2.6
+opencv-python==5.0.0.93
+openpyxl==3.1.5
+pandas==2.3.3
+pillow==12.3.0
+pvlib==0.15.2
+PyYAML==6.0.3
+requests==2.34.2
+scipy==1.15.3
+

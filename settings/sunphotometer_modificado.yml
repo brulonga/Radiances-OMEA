@@ -1,0 +1,267 @@
+settings:
+  strict: false
+input:
+  driver: sdata
+  file: /home/brulon/Documentos/relative_radiances/sdata/sunphotometer.sdat
+  segment:
+    x: 1
+    y: 1
+    t: 1
+output:
+  segment:
+    function: classic
+    stream: /home/brulon/Documentos/relative_radiances/output/almucantar/output_20230704_062001_almucantar_symetric.out
+  sdata:
+    dump: /home/brulon/Documentos/relative_radiances/sdata/almucantar/output_20230704_062001_almucantar_symetric.sdat
+retrieval:
+  general:
+    path_to_internal_files: /home/brulon/grasp/src/retrieval/internal_files
+  mode: forward
+  inversion:
+    regime: single_pixel
+    convergence:
+      minimization_convention: logarithm
+      maximum_iterations_for_stopping: 35
+      maximum_iterations_of_Levenberg-Marquardt: 35
+      threshold_for_stopping: 0.001
+      threshold_for_stopping_Q_iterations: 1e-12
+      scale_for_finite_difference: 1.0e-05
+      normal_system_solver: sparse_matrix_solver
+    measurement_fitting:
+      polarization: degree_of_polarization
+    noises:
+      noise[1]:
+        standard_deviation_synthetic: 0.0
+        error_type: relative
+        standard_deviation: 0.05
+        measurement_type[1]:
+          type: I
+          index_of_wavelength_involved: [1, 2, 3]
+      noise[2]:
+        standard_deviation_synthetic: 0.0
+        error_type: absolute
+        standard_deviation: 0.005
+        measurement_type[1]:
+          type: tod
+          index_of_wavelength_involved: [1, 2, 3]
+  forward_model:
+    phase_matrix:
+      size_binning_method_for_triangle_bins: logarithm
+      number_of_elements: 4
+      kernels_folder: KERNELS_BASE/
+      radius:
+        mode[1]:
+          min: 0.05
+          max: 15.0
+    radiative_transfer:
+      number_of_layers: 50
+      aerosol_profile_vertical_type: exponential
+      molecular_profile_vertical_type: standard_atmosphere
+      reference_plane_for_polarization: meridian
+      simulating_observation:
+        order_of_scattering: multiple_scattering
+        number_of_gaussian_quadratures_for_expansion_coefficients: 41
+        number_of_guassian_quadratures_for_fourier_expansion_coefficients: 40
+        number_of_fourier_expansion_coefficients: 20
+      simulating_derivatives:
+        order_of_scattering: single_scattering
+        number_of_gaussian_quadratures_for_expansion_coefficients: 21
+        number_of_guassian_quadratures_for_fourier_expansion_coefficients: 10
+        number_of_fourier_expansion_coefficients: 10
+  products:
+    configuration:
+      wavelength_indices_for_angstrom: [1, 3]
+    aerosol:
+      chemistry: false
+      lidar: false
+      optical_properties: true
+      phase_matrix: false
+      refractive_index: true
+      theoretical_bimodal_extinction: false
+      theoretical_bimodal_parameters: false
+    error_estimation:
+      aerosol:
+        lidar: false
+        optical_properties: false
+      parameters: false
+    forcing:
+      broadband_flux: false
+      forcing: false
+    retrieval:
+      fitting: true
+      parameters: true
+      residual: true
+    surface:
+      main_characteristics: false
+  debug:
+    additional_information: false
+    verbose: true
+  constraints:
+    characteristic[1]:
+      type: size_distribution_triangle_bins
+      retrieved: true
+      mode[1]:
+        initial_guess:
+          value: [5.2e-05, 0.000125, 0.000375, 0.001311, 0.004467, 0.010759, 0.012628,
+            0.00716, 0.003477, 0.002232, 0.00201, 0.002281, 0.002973, 0.004188, 0.005845,
+            0.007534, 0.008253, 0.007188, 0.004672, 0.002095, 0.000614, 0.000115]
+          min: [5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06,
+            5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06,
+            5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06]
+          max: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+          index_of_wavelength_involved: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 3
+            lagrange_multiplier: 0.01
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+    characteristic[2]:
+      type: real_part_of_refractive_index_spectral_dependent
+      retrieved: true
+      mode[1]:
+        initial_guess:
+          value: [1.5065826489361702, 1.4833839578723405, 1.4560196582978724]
+          min: [1.33, 1.33, 1.33]
+          max: [1.6, 1.6, 1.6]
+          index_of_wavelength_involved: [1, 2, 3]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 1
+            lagrange_multiplier: 0.1
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+    characteristic[3]:
+      type: imaginary_part_of_refractive_index_spectral_dependent
+      retrieved: true
+      mode[1]:
+        initial_guess:
+          value: [0.024165762021276595, 0.02309460224255319, 0.021831102634042553]
+          min: [0.0005, 0.0005, 0.0005]
+          max: [0.1, 0.1, 0.1]
+          index_of_wavelength_involved: [1, 2, 3]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 1
+            lagrange_multiplier: 0.1
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+    characteristic[4]:
+      type: sphere_fraction
+      retrieved: true
+      mode[1]:
+        initial_guess:
+          value: [0.99]
+          min: [1.0e-05]
+          max: [0.9999]
+          index_of_wavelength_involved: [0]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 0
+            lagrange_multiplier: 0.0
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+    characteristic[5]:
+      type: vertical_profile_parameter_height
+      retrieved: false
+      mode[1]:
+        initial_guess:
+          value: [2000.0]
+          min: [10.0]
+          max: [5000.0]
+          index_of_wavelength_involved: [0]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 0
+            lagrange_multiplier: 0
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+    characteristic[6]:
+      type: surface_land_brdf_ross_li
+      retrieved: false
+      mode[1]:
+        initial_guess:
+          value: [0.089, 0.13146582352941175, 0.16463924038461536]
+          min: [0.001, 0.001, 0.001]
+          max: [1.5, 1.5, 1.5]
+          index_of_wavelength_involved: [1, 2, 3]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 0
+            lagrange_multiplier: 0.0
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+      mode[2]:
+        initial_guess:
+          value: [0.7303370786516854, 0.6999819680265819, 0.6480460395897067]
+          min: [0.001, 0.001, 0.001]
+          max: [1.5, 1.5, 1.5]
+          index_of_wavelength_involved: [1, 2, 3]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 0
+            lagrange_multiplier: 0.0
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
+      mode[3]:
+        initial_guess:
+          value: [0.11235955056179776, 0.14654204470050144, 0.15734232673407553]
+          min: [0.001, 0.001, 0.001]
+          max: [1.5, 1.5, 1.5]
+          index_of_wavelength_involved: [1, 2, 3]
+        single_pixel:
+          smoothness_constraints:
+            difference_order: 0
+            lagrange_multiplier: 0.0
+        multi_pixel:
+          smoothness_constraints:
+            derivative_order_of_T_variability: 0
+            lagrange_multiplier_of_T_variability: 0.0
+            derivative_order_of_X_variability: 0
+            lagrange_multiplier_of_X_variability: 0.0
+            derivative_order_of_Y_variability: 0
+            lagrange_multiplier_of_Y_variability: 0.0
