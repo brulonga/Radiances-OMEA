@@ -28,7 +28,7 @@ El repositorio cuenta con 3 cuadernos de jupyter.
 
 1. ```funcion_coeficientes_final.ipynb``` y ```funcion_dark_current_final.ipynb``` que presentan un analisis previo sobre los coeficientes lineales y como sacar el readout noise.
 
-2. ```funcion_radiancias_final.ipynb``` este archivo presenta el grosso del codigo del repositorio y se explica en detalle más adelante.
+2. ```funcion_radiancias_final.ipynb``` este archivo presenta la mayor parte del codigo del repositorio y se explica en detalle más adelante.
 
 ## Dependencias e instalación
 
