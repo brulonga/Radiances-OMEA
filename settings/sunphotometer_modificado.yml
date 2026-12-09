@@ -10,9 +10,9 @@ input:
 output:
   segment:
     function: classic
-    stream: /home/brulon/Documentos/relative_radiances/output/almucantar/output_20230704_062001_almucantar_symetric.out
+    stream: /home/brulon/Documentos/relative_radiances/output/almucantar/output_20230704_171002_almucantar.out
   sdata:
-    dump: /home/brulon/Documentos/relative_radiances/sdata/almucantar/output_20230704_062001_almucantar_symetric.sdat
+    dump: /home/brulon/Documentos/relative_radiances/sdata/almucantar/output_20230704_171002_almucantar.sdat
 retrieval:
   general:
     path_to_internal_files: /home/brulon/grasp/src/retrieval/internal_files
@@ -102,9 +102,10 @@ retrieval:
       retrieved: true
       mode[1]:
         initial_guess:
-          value: [5.2e-05, 0.000125, 0.000375, 0.001311, 0.004467, 0.010759, 0.012628,
-            0.00716, 0.003477, 0.002232, 0.00201, 0.002281, 0.002973, 0.004188, 0.005845,
-            0.007534, 0.008253, 0.007188, 0.004672, 0.002095, 0.000614, 0.000115]
+          value: [9.1e-05, 0.000204, 0.000562, 0.001783, 0.005338, 0.010964, 0.011704,
+            0.007232, 0.004086, 0.003184, 0.003924, 0.006294, 0.009191, 0.010495,
+            0.011798, 0.015578, 0.021529, 0.024364, 0.018654, 0.008428, 0.002065,
+            0.000265]
           min: [5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06,
             5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06,
             5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06, 5.0e-06]
@@ -129,7 +130,7 @@ retrieval:
       retrieved: true
       mode[1]:
         initial_guess:
-          value: [1.5065826489361702, 1.4833839578723405, 1.4560196582978724]
+          value: [1.5829249787234043, 1.5703066774468086, 1.555422605957447]
           min: [1.33, 1.33, 1.33]
           max: [1.6, 1.6, 1.6]
           index_of_wavelength_involved: [1, 2, 3]
@@ -150,7 +151,7 @@ retrieval:
       retrieved: true
       mode[1]:
         initial_guess:
-          value: [0.024165762021276595, 0.02309460224255319, 0.021831102634042553]
+          value: [0.014767825531914894, 0.013639995063829787, 0.01230964885106383]
           min: [0.0005, 0.0005, 0.0005]
           max: [0.1, 0.1, 0.1]
           index_of_wavelength_involved: [1, 2, 3]
@@ -171,7 +172,7 @@ retrieval:
       retrieved: true
       mode[1]:
         initial_guess:
-          value: [0.99]
+          value: [0.46407220000000005]
           min: [1.0e-05]
           max: [0.9999]
           index_of_wavelength_involved: [0]

@@ -37,3 +37,5 @@ plots/
 inversions/almucantar/20230101_20261231_Valladolid.all
 inversions/hybrid/20230704_20261231_Valladolid.all
 results/dict_completo.jsonl
+results/dict_completo_sin_aeronet.jsonl
+radiances_sunphotometer/*
