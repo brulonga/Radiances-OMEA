@@ -40,3 +40,4 @@ results/dict_completo.jsonl
 results/dict_completo_sin_aeronet.jsonl
 radiances_sunphotometer/*
 .venv/
+aod/
