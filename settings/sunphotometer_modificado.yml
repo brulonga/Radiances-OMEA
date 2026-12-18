@@ -10,9 +10,9 @@ input:
 output:
   segment:
     function: classic
-    stream: /home/brulon/Documentos/relative_radiances/output/almucantar/output_20230704_171002_almucantar_symetric.out
+    stream: /home/brulon/Documentos/relative_radiances/output/almucantar/output_20230704_171002_almucantar.out
   sdata:
-    dump: /home/brulon/Documentos/relative_radiances/sdata/almucantar/output_20230704_171002_almucantar_symetric.sdat
+    dump: /home/brulon/Documentos/relative_radiances/sdata/almucantar/output_20230704_171002_almucantar.sdat
 retrieval:
   general:
     path_to_internal_files: /home/brulon/grasp/src/retrieval/internal_files
